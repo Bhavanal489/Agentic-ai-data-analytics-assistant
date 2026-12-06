@@ -1,0 +1,31 @@
+seller_id,seller_name,city,state
+SELL_001,Apex Retail 1,Bengaluru,Karnataka
+SELL_002,Nova Retail 2,Chennai,Tamil Nadu
+SELL_003,Vertex Retail 3,Chennai,Tamil Nadu
+SELL_004,Prime Retail 4,Hyderabad,Telangana
+SELL_005,Zenith Retail 5,Mumbai,Maharashtra
+SELL_006,Urban Retail 6,Bengaluru,Karnataka
+SELL_007,Metro Retail 7,Bengaluru,Karnataka
+SELL_008,Crest Retail 8,Chennai,Tamil Nadu
+SELL_009,Aura Retail 9,Mumbai,Maharashtra
+SELL_010,Pulse Retail 10,Lucknow,Uttar Pradesh
+SELL_011,Summit Retail 11,New Delhi,Delhi
+SELL_012,Horizon Retail 12,Ahmedabad,Gujarat
+SELL_013,Nimbus Retail 13,Jaipur,Rajasthan
+SELL_014,Beacon Retail 14,Chennai,Tamil Nadu
+SELL_015,Vanguard Retail 15,Chandigarh,Chandigarh
+SELL_016,Apex Commerce 16,Mumbai,Maharashtra
+SELL_017,Nova Commerce 17,New Delhi,Delhi
+SELL_018,Vertex Commerce 18,Hyderabad,Telangana
+SELL_019,Prime Commerce 19,Mumbai,Maharashtra
+SELL_020,Zenith Commerce 20,Hyderabad,Telangana
+SELL_021,Urban Commerce 21,Hyderabad,Telangana
+SELL_022,Metro Commerce 22,Kochi,Kerala
+SELL_023,Crest Commerce 23,Hyderabad,Telangana
+SELL_024,Aura Commerce 24,Chandigarh,Chandigarh
+SELL_025,Pulse Commerce 25,Kochi,Kerala
+SELL_026,Summit Commerce 26,Chandigarh,Chandigarh
+SELL_027,Horizon Commerce 27,Mumbai,Maharashtra
+SELL_028,Nimbus Commerce 28,Lucknow,Uttar Pradesh
+SELL_029,Beacon Commerce 29,Ahmedabad,Gujarat
+SELL_030,Vanguard Commerce 30,Lucknow,Uttar Pradesh

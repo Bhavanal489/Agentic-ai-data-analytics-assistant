@@ -1,0 +1,81 @@
+product_id,product_name,category,price,seller_id
+PROD_001,Wireless Noise-Canceling Headphones,Electronics,6834.5,SELL_018
+PROD_002,Smart Fitness Watch Pro,Electronics,3343.48,SELL_003
+PROD_003,USB-C Mechanical Keyboard,Electronics,3107.93,SELL_007
+PROD_004,27-Inch Full HD Monitor,Electronics,12483.89,SELL_017
+PROD_005,Portable SSD 1TB,Electronics,8536.39,SELL_023
+PROD_006,Bluetooth Smart Speaker,Electronics,3083.73,SELL_019
+PROD_007,Ergonomic Wireless Mouse,Electronics,1047.78,SELL_003
+PROD_008,65W GaN Fast Charger,Electronics,1443.28,SELL_008
+PROD_009,1080p Webcam with Ring Light,Electronics,2821.32,SELL_012
+PROD_010,Tablet Stand Aluminum,Electronics,1140.08,SELL_018
+PROD_011,Air Fryer 4.5L Digital,Home & Kitchen,4950.27,SELL_026
+PROD_012,Stainless Steel Vacuum Flask,Home & Kitchen,760.94,SELL_012
+PROD_013,Espresso Coffee Maker,Home & Kitchen,8159.05,SELL_001
+PROD_014,Non-Stick Ceramic Cookware Set,Home & Kitchen,2871.26,SELL_024
+PROD_015,HEPA Air Purifier Compact,Home & Kitchen,9823.62,SELL_013
+PROD_016,Memory Foam Orthopaedic Pillow,Home & Kitchen,1826.29,SELL_004
+PROD_017,Electric Kettle 1.5L,Home & Kitchen,1059.24,SELL_012
+PROD_018,Cotton Percale Bedsheet Queen,Home & Kitchen,2345.48,SELL_008
+PROD_019,Smart LED Desk Lamp,Home & Kitchen,1260.54,SELL_020
+PROD_020,Spice Rack Organiser 12-Jar,Home & Kitchen,1068.92,SELL_013
+PROD_021,Classic Denim Jacket,Fashion,2317.84,SELL_027
+PROD_022,Breathable Running Sneakers,Fashion,4201.67,SELL_022
+PROD_023,Slim Fit Chino Trousers,Fashion,2086.12,SELL_023
+PROD_024,Polarized Aviator Sunglasses,Fashion,1323.68,SELL_011
+PROD_025,Genuine Leather Laptop Backpack,Fashion,3345.49,SELL_010
+PROD_026,Merino Blend Crewneck Sweater,Fashion,1992.5,SELL_008
+PROD_027,Cotton Linen Casual Shirt,Fashion,1751.02,SELL_003
+PROD_028,Minimalist Analog Wristwatch,Fashion,3598.25,SELL_027
+PROD_029,Waterproof Windcheater Jacket,Fashion,2320.19,SELL_009
+PROD_030,Travel Duffle Bag 40L,Fashion,2081.72,SELL_015
+PROD_031,Adjustable Dumbbell Pair 20kg,Sports & Fitness,4572.14,SELL_025
+PROD_032,TPE Non-Slip Yoga Mat 6mm,Sports & Fitness,878.05,SELL_014
+PROD_033,Resistance Bands Set of 5,Sports & Fitness,661.83,SELL_006
+PROD_034,Insulated Sports Hydration Bottle,Sports & Fitness,691.81,SELL_029
+PROD_035,Carbon Badminton Racket,Sports & Fitness,2933.49,SELL_005
+PROD_036,Skipping Rope Ball Bearing,Sports & Fitness,565.32,SELL_005
+PROD_037,Foam Roller Muscle Recovery,Sports & Fitness,802.86,SELL_005
+PROD_038,Cycling Helmet Matte Black,Sports & Fitness,1529.05,SELL_008
+PROD_039,Gym Duffel with Shoe Pocket,Sports & Fitness,1294.16,SELL_005
+PROD_040,Digital Jump Counter Mat,Sports & Fitness,1091.92,SELL_028
+PROD_041,Designing Data-Intensive Systems,Books & Media,1103.06,SELL_003
+PROD_042,Applied Python & SQL Handbook,Books & Media,759.18,SELL_014
+PROD_043,Clean Software Architecture,Books & Media,964.94,SELL_020
+PROD_044,Statistical Thinking Workbook,Books & Media,895.01,SELL_006
+PROD_045,Modern AI Engineering Patterns,Books & Media,1117.24,SELL_025
+PROD_046,Product Analytics Field Guide,Books & Media,663.07,SELL_023
+PROD_047,Hardcover Dot-Grid Journal,Books & Media,387.22,SELL_025
+PROD_048,Algorithm Design Manual,Books & Media,1069.69,SELL_028
+PROD_049,Business Strategy Casebook,Books & Media,466.54,SELL_028
+PROD_050,Cloud Architecture Reference,Books & Media,1016.78,SELL_011
+PROD_051,Vitamin C Brightening Serum,Beauty & Personal Care,848.08,SELL_002
+PROD_052,Electric Sonic Toothbrush,Beauty & Personal Care,2292.64,SELL_023
+PROD_053,Niacinamide Daily Moisturizer,Beauty & Personal Care,523.18,SELL_007
+PROD_054,Ionic Hair Dryer 1800W,Beauty & Personal Care,2324.59,SELL_028
+PROD_055,Beard Trimmer Precision Kit,Beauty & Personal Care,1874.11,SELL_023
+PROD_056,SPF 50 Mineral Sunscreen,Beauty & Personal Care,846.68,SELL_001
+PROD_057,Hyaluronic Hydrating Cleanser,Beauty & Personal Care,483.27,SELL_027
+PROD_058,Aromatherapy Essential Oil Set,Beauty & Personal Care,1028.13,SELL_002
+PROD_059,Keratin Repair Hair Mask,Beauty & Personal Care,600.61,SELL_014
+PROD_060,Travel Grooming Organizer,Beauty & Personal Care,1015.14,SELL_005
+PROD_061,STEM Robotics Building Kit,Toys & Games,2588.39,SELL_005
+PROD_062,Magnetic Wooden Chess Set,Toys & Games,1122.41,SELL_028
+PROD_063,1000-Piece World Map Puzzle,Toys & Games,889.47,SELL_022
+PROD_064,Strategy Family Board Game,Toys & Games,1726.96,SELL_014
+PROD_065,Remote Control Stunt Car,Toys & Games,2098.7,SELL_003
+PROD_066,3D Printing Pen Starter Kit,Toys & Games,2744.07,SELL_015
+PROD_067,Solar System Planetarium Model,Toys & Games,970.36,SELL_017
+PROD_068,Magnetic Tile Building 60-Pc,Toys & Games,2009.28,SELL_006
+PROD_069,Speed Cube 3x3 Pro,Toys & Games,652.8,SELL_018
+PROD_070,Acrylic Art Studio Box,Toys & Games,1313.74,SELL_002
+PROD_071,Laptop Riser Cooling Stand,Office Supplies,1434.49,SELL_023
+PROD_072,Executive Gel Pen Pack of 10,Office Supplies,497.36,SELL_023
+PROD_073,A4 Printer Paper 500 Sheets,Office Supplies,455.28,SELL_023
+PROD_074,Magnetic Whiteboard 3x2 Ft,Office Supplies,1571.23,SELL_020
+PROD_075,Desk Cable Management Tray,Office Supplies,878.01,SELL_022
+PROD_076,Faux Leather Desk Mat,Office Supplies,894.4,SELL_011
+PROD_077,Document Shredder Mini,Office Supplies,3103.71,SELL_027
+PROD_078,Label Maker Handheld,Office Supplies,2146.8,SELL_017
+PROD_079,Mesh Back Support Cushion,Office Supplies,1053.47,SELL_022
+PROD_080,Acrylic Monitor Memo Board,Office Supplies,453.83,SELL_028
