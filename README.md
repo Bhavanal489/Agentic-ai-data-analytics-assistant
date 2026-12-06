@@ -1,187 +1,178 @@
-# Agentic AI-Powered Data Analytics Assistant
+#  Agentic AI-Powered Data Analytics Assistant
 
-An end-to-end **Data Analytics & Agentic AI** application built with **Python, Streamlit, LangGraph, SQLite, SQLGlot, Pandas, Plotly, and optional Google Gemini**.
+> An intelligent, multi-agent analytics platform that transforms business questions into actionable data insights using Agentic AI, LangGraph, Gemini, and SQL.
 
-Designed as a production-structured portfolio project for **Data Analytics / Data Engineering** and **Agentic AI / LLM Application Engineering** roles, the application lets users explore an automatically generated relational e-commerce database, upload custom CSV datasets, profile data quality deterministically, and ask natural-language analytical questions backed by verified SQL execution.
+<p align="center">
 
----
+** [LIVE DEMO](https://agentic-ai-data-analytics-assistant.onrender.com) · [GitHub Repository](https://github.com/Bhavanal489/Agentic-ai-data-analytics-assistant)**
 
-## Key Capabilities
+</p>
 
-- **Zero-Setup Synthetic Dataset & SQLite Database:** Automatically generates 6 relational tables (`customers`, `sellers`, `products`, `orders`, `order_items`, `payments`) with 1,200+ orders, enforced primary/foreign keys, reproducible seed (`42`), and consistent order/payment totals — plus a separate intentionally imperfect dataset (`dq_imperfect_orders`) for data-quality testing.
-- **Real LangGraph Stateful Multi-Agent Workflow:** Orchestrates intent classification, schema inspection, conditional routing, SQL generation, SQLGlot AST validation, bounded self-correction retries, read-only SQL execution, Pandas analysis, Plotly chart recommendation, and grounded explanation.
-- **Defense-in-Depth SQL Security:** Every generated or console SQL query is parsed via **SQLGlot** (single-statement `SELECT` / `WITH` only, blocking `INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `ATTACH`, `DETACH`, `PRAGMA`, system tables, and multi-statement payloads) and executed over a separate SQLite `mode=ro` + `PRAGMA query_only = ON` connection with row caps and query timeouts.
-- **Demo Mode & Optional Gemini Live AI Mode:** Works out-of-the-box **without any API key** using deterministic Demo Mode analytical templates and Pandas quality checks. When `GEMINI_API_KEY` is configured, enables Live AI natural-language SQL generation, self-healing SQL retries, and grounded business explanations.
-- **Multi-CSV Upload & Profiling:** Upload single or multiple related CSV files (such as the Brazilian E-Commerce Olist dataset), inspect data types, missing values, and duplicates before importing into SQLite without overwriting existing tables without confirmation.
-- **Observability & Evaluation:** Persists query history and LangGraph execution traces in SQLite (never storing API keys) and includes a **16-question deterministic evaluation benchmark** verified against independent Pandas ground truth.
+##  Overview
 
----
+The Agentic AI-Powered Data Analytics Assistant is an interactive analytics platform that enables users to explore datasets, execute analytical queries, identify data quality issues, and generate insights using natural language.
 
-## System Architecture
+Instead of manually writing SQL queries or Python scripts, users can interact with an AI-powered assistant that routes analytical requests to specialized agents and executes data operations through dedicated tools.
 
-```
-Streamlit Multipage UI (Light-Only SaaS Theme)
- ├── Overview Dashboard         ──▶ services/analytics_service.py (Parameterized SQL KPIs & Plotly)
- ├── AI Analytics Assistant     ──▶ agents/graph.py (LangGraph StateGraph)
- ├── Dataset Manager            ──▶ services/dataset_service.py & doc_retrieval_service.py
- ├── Data Quality               ──▶ tools/profiling_tool.py (Deterministic Pandas/NumPy checks)
- ├── Database Explorer          ──▶ tools/schema_tool.py & sql_executor.py (Read-Only SQL Console)
- ├── Query History              ──▶ services/history_service.py (_app_query_history)
- ├── Agent Execution Logs       ──▶ services/history_service.py (_app_agent_logs)
- ├── Evaluation Report          ──▶ scripts/evaluate_agent.py (16 Ground-Truth SQL & Security Checks)
- └── Settings                   ──▶ Optional GEMINI_API_KEY & Model Configuration
-```
+The application combines LLM-based reasoning with deterministic data processing to make analytics more accessible, structured, and reliable.
 
----
+##  Key Features
 
-## LangGraph Agent Workflow
+- **Agentic AI Workflow:** LangGraph-based orchestration for routing analytical tasks between specialized agents.
+- **Natural Language Analytics:** Ask questions about datasets using conversational queries.
+- **SQL-Based Analysis:** Generate, validate, and execute analytical SQL queries.
+- **Data Quality Analysis:** Identify missing values, duplicate records, and potential data anomalies.
+- **Automated Data Profiling:** Explore dataset structures, column information, and statistical summaries.
+- **Interactive Visualizations:** Generate analytical charts using Plotly.
+- **Database Explorer:** Inspect available datasets and database information.
+- **Query History:** Review previous analytical interactions.
+- **Execution Monitoring:** Inspect agent execution logs and analytical workflows.
+- **Evaluation Framework:** Evaluate agent behavior using dedicated evaluation scripts and tests.
+
+##  Agentic Architecture
+
+The application follows a modular agent-based architecture.
 
 ```mermaid
 flowchart TD
-    Q[User Question] --> IC[Intent Classification]
-    IC --> SI[Database Schema & Doc Inspection]
-    SI -->|sql_analytics| SG[SQL Analyst: SQL Generation]
-    SI -->|data_quality| DQ[Data Quality Agent: Pandas Analysis]
-    SG --> SV[SQLGlot AST Validation]
-    SV -->|Invalid & Retries Left| SR[SQL Retry with Error Feedback]
-    SR --> SG
-    SV -->|Valid| SE[Read-Only SQLite Execution]
-    SE -->|Error & Retries Left| SR
-    SE -->|Success| DA[Data Analyst: KPIs & Trend Summary]
-    DQ --> DA
-    DA --> VZ[Plotly Visualization Recommendation]
-    VZ --> EX[AI / Deterministic Business Explanation]
-    EX --> RP[Structured Response & Trace Logging]
+    A[User] --> B[Streamlit Interface]
+    B --> C[Agent Router]
+    C --> D[LangGraph Workflow]
+
+    D --> E[Data Analyst Agent]
+    D --> F[SQL Agent]
+    D --> G[Data Quality Agent]
+
+    E --> H[Analytics Tools]
+    F --> I[SQL Validator]
+    I --> J[SQL Executor]
+    G --> K[Profiling Tools]
+
+    H --> L[Database / Dataset]
+    J --> L
+    K --> L
+
+    L --> M[Results and Insights]
+    M --> N[Plotly Visualizations]
+    N --> B
 ```
 
----
+### Agent Responsibilities
 
-## Relational Database Schema
+| Component | Responsibility |
+|---|---|
+| Agent Router | Routes incoming analytical requests |
+| Data Analyst Agent | Handles analytical reasoning and insights |
+| SQL Agent | Handles SQL-oriented analytical requests |
+| Data Quality Agent | Performs data quality checks |
+| LangGraph | Coordinates agent execution and workflow state |
+| SQL Validator | Validates SQL queries before execution |
+| SQL Executor | Executes validated analytical queries |
 
-| Table | Primary Key | Foreign Keys | Purpose |
-|---|---|---|---|
-| `customers` | `customer_id` | — | Customer master records (`city`, `state`, `signup_date`) |
-| `sellers` | `seller_id` | — | Marketplace seller directory (`city`, `state`) |
-| `products` | `product_id` | `seller_id -> sellers.seller_id` | Product catalog (`category`, `price`) |
-| `orders` | `order_id` | `customer_id -> customers.customer_id` | Order headers (`order_date`, `order_status`) |
-| `order_items` | `order_item_id` | `order_id -> orders.order_id`, `product_id -> products.product_id` | Line items (`quantity`, `unit_price`) |
-| `payments` | `payment_id` | `order_id -> orders.order_id` | Payment transactions (`payment_type`, `payment_value`) |
-| `dq_imperfect_orders` | — | — | Separate test dataset with injected nulls, duplicates, negatives, outliers, and type mismatches |
+##  Technology Stack
 
-**Business Revenue Rule:** Recognized revenue is computed from `order_items` joined with `orders` where `order_status != 'cancelled'`. Payment records are aggregated separately per order to avoid double-counting when orders have split payments.
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| AI / LLM | Google Gemini |
+| Agent Framework | LangGraph, LangChain |
+| Data Analysis | Pandas, NumPy |
+| Database | SQLite, SQL |
+| Visualization | Plotly |
+| Frontend | Streamlit |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+| Deployment | Render |
 
----
+##  Local Installation
 
-## Project Structure
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Bhavanal489/Agentic-ai-data-analytics-assistant.git
+
+cd Agentic_Data_Analytics_Assistant
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file using `.env.example` as the template.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+APP_ENV=development
+MAX_QUERY_ROWS=500
+QUERY_TIMEOUT_SECONDS=10
+RANDOM_SEED=42
+```
+
+Never commit your actual API key to GitHub.
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will be available at:
 
 ```text
-Agentic_Data_Analytics_Assistant/
-├── app.py                        # Main Streamlit entrypoint & navigation
-├── config.py                     # Paths, limits, seed, and Gemini configuration
-├── database.py                   # SQLite RW/RO connections & initialization
-├── models.py                     # Pydantic data schemas
-├── ui_helpers.py                 # Shared Plotly & response card renderers
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── .streamlit/
-│   └── config.toml               # Locked Light-Only theme configuration
-├── agents/
-│   ├── graph.py                  # Compiled LangGraph StateGraph
-│   ├── state.py                  # Shared TypedDict state
-│   ├── router.py                 # Intent classification & schema routing
-│   ├── sql_agent.py              # SQL generation, validation, retry, execution
-│   ├── data_quality_agent.py     # Pandas profiling agent node
-│   ├── data_analyst_agent.py     # KPIs, visualization, explanation, response
-│   ├── llm_client.py             # Gemini wrapper with safe error classification
-│   └── prompts.py                # System prompts & Demo Mode query catalog
-├── tools/
-│   ├── schema_tool.py            # SQLite schema & FK inspection
-│   ├── sql_validator.py          # SQLGlot AST security validator
-│   ├── sql_executor.py           # Read-only SQLite executor with timeout & row cap
-│   ├── profiling_tool.py         # Pandas data-quality analysis
-│   └── visualization_tool.py     # Plotly chart recommendation & rendering
-├── services/
-│   ├── dataset_service.py        # CSV validation, profiling, SQLite import
-│   ├── analytics_service.py      # Filtered dashboard SQL KPIs & charts
-│   ├── history_service.py        # SQLite persistence for query history & logs
-│   └── doc_retrieval_service.py  # Lightweight keyword document retrieval
-├── app_pages/                    # Streamlit multipage modules
-├── scripts/
-│   ├── generate_dataset.py       # Synthetic data generator & SQLite loader
-│   └── evaluate_agent.py         # 16-question deterministic evaluation suite
-└── tests/                        # Automated Pytest test suite
+http://localhost:8501
 ```
 
----
+##  Testing
 
-## Windows Setup & Running Locally
+Run the test suite using:
 
-Open PowerShell in the project root folder and run:
-
-```powershell
-# 1. Create a local Python virtual environment
-python -m venv .venv
-
-# 2. Upgrade pip
-.venv\Scripts\python.exe -m pip install --upgrade pip
-
-# 3. Install dependencies
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# 4. (Optional) Configure Gemini API key for Live AI Mode
-copy .env.example .env
-# Edit .env and add your free-tier GEMINI_API_KEY from Google AI Studio
-
-# 5. Launch the Streamlit application
-.venv\Scripts\python.exe -m streamlit run app.py
+```bash
+pytest -v
 ```
 
-On first launch, the application automatically generates the synthetic CSV files under `data/generated/` and populates `data/database/ecommerce_analytics.db`.
+The repository includes tests covering agent workflows, data quality, database operations, dataset handling, evaluation, SQL execution, and SQL validation.
 
----
+##  Deployment
 
-## Testing & Evaluation
+The application is deployed using Render and connected to the GitHub repository.
 
-Run the automated Pytest suite:
+**Live Application:**  
+https://agentic-ai-data-analytics-assistant.onrender.com
 
-```powershell
-.venv\Scripts\python.exe -m pytest -v
-```
+GitHub integration enables automatic deployment when changes are pushed to the configured branch.
 
-Run the 16-question deterministic SQL & security evaluation script:
+##  Security and Configuration
 
-```powershell
-.venv\Scripts\python.exe -m scripts.evaluate_agent
-```
+- API credentials are managed through environment variables.
+- Sensitive configuration files are excluded using `.gitignore`.
+- SQL validation is performed before query execution.
+- Application query limits and timeouts are configurable.
 
-Or open the **Evaluation Report** page directly inside the running Streamlit app to view pass/fail checks, unsafe SQL rejection rates, data-quality detection metrics, and optional Live AI benchmarks.
+## Project Objectives
 
----
+This project demonstrates practical implementation of:
 
-## Uploading to GitHub
-
-`.gitignore` is pre-configured to exclude `.venv/`, `.env`, `__pycache__/`, `.pytest_cache/`, local SQLite database binaries, and uploaded user files.
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit: Agentic AI-Powered Data Analytics Assistant"
-git branch -M main
-git remote add origin https://github.com/<your-username>/Agentic-Data-Analytics-Assistant.git
-git push -u origin main
-```
-
----
-
-## Free Deployment Guide (Streamlit Community Cloud)
-
-1. Push this repository to a public or private GitHub repository (ensure `.env` is **not** committed).
-2. Sign in to [share.streamlit.io](https://share.streamlit.io/) with your GitHub account.
-3. Click **New app**, select your repository, branch `main`, and main file path `app.py`.
-4. *(Optional)* In **App Settings → Secrets**, add:
-   ```toml
-   GEMINI_API_KEY = "your_google_ai_studio_key"
-   GEMINI_MODEL = "gemini-2.5-flash"
-   ```
-5. Click **Deploy**. On first startup in the cloud container, `ensure_database_initialized()` automatically builds the SQLite database from `scripts/generate_dataset.py` with zero manual setup.
+- Agentic AI and multi-agent orchestration.
+- LLM integration and prompt engineering.
+- Natural-language-to-SQL workflows.
+- Data engineering and analytical processing.
+- Modular Python application architecture.
+- Interactive data visualization.
+- Software testing and cloud deployment.
